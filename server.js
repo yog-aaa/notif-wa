@@ -123,7 +123,8 @@ app.post('/send-message', async (req, res) => {
             }
         });
         
-        console.log(`✅ Pesan terkirim ke ${formattedPhone}`);
+        const dateTime = new Date().toLocaleString(); 
+        console.log(`✅ [${dateTime}] Pesan terkirim ke ${formattedPhone}`);
         
     } catch (error) {
         console.error('❌ Error:', error.message);
