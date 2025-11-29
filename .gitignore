@@ -1,0 +1,21 @@
+# .gitignore
+# File ini untuk mencegah file rahasia ter-upload ke GitHub
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# WhatsApp Auth Session
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Configuration (RAHASIA!)
+config.js
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
