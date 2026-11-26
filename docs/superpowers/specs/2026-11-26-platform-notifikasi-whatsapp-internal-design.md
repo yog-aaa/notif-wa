@@ -8,6 +8,8 @@ Platform ini melayani notifikasi aktivitas penting dari aplikasi internal melalu
 
 Versi pertama mendukung pesan teks, satu sesi WhatsApp, satu antrean pengiriman, API pesan tunggal dan batch, status pengiriman, serta panel pengelolaan. Integrasi pengiriman tetap memakai `whatsapp-web.js`. Platform tidak menyediakan API daftar nomor penerima karena data itu dimiliki aplikasi asal.
 
+Pengembangan dilakukan di repository ini. `server.js` yang sekarang menjadi acuan perilaku API awal; modul API, worker, akses data, dan frontend ditambahkan secara bertahap. Bila endpoint lama masih dipakai, endpoint tersebut tetap tersedia selama migrasi pemanggil dan baru dihentikan setelah alur baru terverifikasi.
+
 ## Komponen dan alur data
 
 1. Aplikasi internal mengirim request HTTPS dengan kredensial API khusus aplikasi dan `request_id` unik. Kredensial aplikasi tidak dipakai di browser.
@@ -29,7 +31,7 @@ Contoh batch AISnet: `template` berisi `Selamat pagi, {{nama}}...`, `data` beris
 
 ## Identitas dan akses
 
-Panel memakai login SIAM: pengguna memasukkan email dan kata sandi, lalu backend memeriksa pengguna pada `siam.users` dan memverifikasi kata sandi menggunakan mekanisme hash yang dipakai SIAM. Detail mekanisme itu harus dibaca dari implementasi atau skema SIAM sebelum kode autentikasi dibuat; autentikasi gagal tertutup jika format tidak dikenali. Hanya pengguna yang nilai kolom `akses`-nya memuat `ALL` yang boleh masuk. Nilai `akses` diperlakukan sebagai data terstruktur (contoh `["ALL"]`), bukan pencarian substring. Akses panel diperiksa ulang pada sesi aktif agar pencabutan akses di SIAM berlaku tanpa menunggu pengguna membuat akun baru.
+Panel memakai login SIAM: pengguna memasukkan email dan kata sandi, lalu backend mencari pengguna pada `siam.users` dan memverifikasi kata sandi terhadap hash bcrypt standar Laravel di kolom `password`. Implementasi harus memakai verifier bcrypt yang kompatibel dengan hash Laravel yang ada, termasuk prefiks hash yang digunakan di data SIAM, tanpa mengubah hash di SIAM. Hanya pengguna yang nilai kolom `akses`-nya memuat `ALL` yang boleh masuk. Nilai `akses` diperlakukan sebagai data terstruktur (contoh `["ALL"]`), bukan pencarian substring. Akses panel diperiksa ulang pada sesi aktif agar pencabutan akses di SIAM berlaku tanpa menunggu pengguna membuat akun baru.
 
 Platform tidak menyimpan salinan kata sandi SIAM. Koneksi ke SIAM menggunakan kredensial database dengan hak baca minimum yang diperlukan. Sesi panel memakai cookie `HttpOnly`, `Secure`, dan `SameSite`, serta pembatasan percobaan login. QR dan rincian pekerjaan hanya tersedia setelah login. Setiap aplikasi internal memiliki kunci API sendiri, disimpan sebagai hash pada platform, dan dapat dicabut tanpa memengaruhi aplikasi lain. Kunci dikirim dalam header, bukan query URL.
 
