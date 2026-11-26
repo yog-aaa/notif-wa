@@ -1,16 +1,17 @@
-# .gitignore
-# File ini untuk mencegah file rahasia ter-upload ke GitHub
-
 # Dependencies
 node_modules/
-package-lock.json
+dist/
+.puppeteer-cache/
 
-# WhatsApp Auth Session
+# WhatsApp session
 .wwebjs_auth/
+.wwebjs_auth_nadi/
 .wwebjs_cache/
 
-# Configuration (RAHASIA!)
+# Secrets
 config.js
+.env*
+!.env.example
 
 # Logs
 *.log

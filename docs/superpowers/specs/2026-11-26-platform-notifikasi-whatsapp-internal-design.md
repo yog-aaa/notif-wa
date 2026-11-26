@@ -1,5 +1,7 @@
 # Desain Platform Notifikasi WhatsApp Internal
 
+Nama resmi yang dipilih setelah desain awal: **NADI ITG — Notifikasi Aplikasi dan Informasi**.
+
 Tanggal: 2026-11-26
 
 ## Tujuan dan batasan
@@ -9,6 +11,8 @@ Platform ini melayani notifikasi aktivitas penting dari aplikasi internal melalu
 Versi pertama mendukung pesan teks, satu sesi WhatsApp, satu antrean pengiriman, API pesan tunggal dan batch, status pengiriman, serta panel pengelolaan. Integrasi pengiriman tetap memakai `whatsapp-web.js`. Platform tidak menyediakan API daftar nomor penerima karena data itu dimiliki aplikasi asal.
 
 Pengembangan dilakukan di repository ini. `server.js` yang sekarang menjadi acuan perilaku API awal; modul API, worker, akses data, dan frontend ditambahkan secara bertahap. Bila endpoint lama masih dipakai, endpoint tersebut tetap tersedia selama migrasi pemanggil dan baru dihentikan setelah alur baru terverifikasi.
+
+Keputusan implementasi setelah spesifikasi awal: backend platform baru memakai NestJS 11 dan TypeScript dengan adapter Express. Alur HTTP berada pada controller dan guard NestJS; helper domain JavaScript yang sudah diuji dipertahankan sementara melalui `allowJs` agar migrasi framework tidak mengubah semantik pengiriman. Frontend tetap HTML/CSS/JavaScript biasa dan MySQL tetap menjadi antrean persisten.
 
 ## Komponen dan alur data
 

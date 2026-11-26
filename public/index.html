@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NADI ITG — Notifikasi Aplikasi dan Informasi</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar"><div class="brand"><span class="mark">N</span><div><strong>NADI ITG</strong><small>Notifikasi Aplikasi dan Informasi</small></div></div><div id="identity" class="identity" hidden><span id="userEmail"></span><button id="logout" class="text-button">Keluar</button></div></header>
+    <main>
+      <section id="loginView" class="login-wrap">
+        <div class="login-intro"><span class="eyebrow">AKSES TIM INTERNAL</span><h1>Kelola notifikasi dari satu tempat.</h1><p>Masuk dengan akun SIAM yang memiliki akses administrator.</p></div>
+        <form id="loginForm" class="card login-card"><h2>Masuk ke panel</h2><label>Email SIAM<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Masuk</button><p id="loginError" class="error" role="alert"></p></form>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="page-title"><div><span class="eyebrow">DASHBOARD</span><h1>Operasional notifikasi</h1><p>Pantau koneksi, pekerjaan, dan akses aplikasi internal.</p></div><button id="refresh" class="secondary">Perbarui data</button></div>
+        <div class="grid">
+          <section class="card connection"><div class="section-head"><h2>Koneksi WhatsApp</h2><span id="connectionBadge" class="badge">Memuat</span></div><p id="connectionDetail" class="muted">Memeriksa status koneksi…</p><img id="qr" alt="QR untuk menghubungkan WhatsApp" hidden><p class="hint">QR hanya terlihat oleh pengguna panel yang sudah masuk.</p></section>
+          <section class="card metrics"><h2>Ringkasan pekerjaan</h2><div class="metric-row"><div><strong id="jobCount">0</strong><span>Total batch</span></div><div><strong id="reviewCount">0</strong><span>Perlu pemeriksaan</span></div></div><p class="hint">Pengiriman dari aplikasi internal muncul otomatis di sini.</p></section>
+        </div>
+        <section class="card table-card"><div class="section-head"><div><h2>Pekerjaan terbaru</h2><p class="muted">Status tiap batch dan aplikasi asal</p></div></div><div class="table-wrap"><table><thead><tr><th>Aplikasi</th><th>Request ID</th><th>Dibuat</th><th>Progres</th><th></th></tr></thead><tbody id="jobsBody"><tr><td colspan="5" class="empty">Belum ada pekerjaan.</td></tr></tbody></table></div></section>
+        <section id="jobDetail" class="card table-card" hidden><div class="section-head"><div><h2 id="detailTitle">Rincian pekerjaan</h2><p id="detailSubtitle" class="muted"></p></div><button id="closeDetail" class="text-button">Tutup</button></div><div class="table-wrap"><table><thead><tr><th>Nomor</th><th>Status</th><th>Percobaan</th><th>Alasan</th><th></th></tr></thead><tbody id="recipientsBody"></tbody></table></div></section>
+        <section class="card table-card"><div class="section-head"><div><h2>Aplikasi internal</h2><p class="muted">Setiap aplikasi memiliki API key sendiri</p></div></div><form id="appForm" class="inline-form"><input name="name" placeholder="Nama aplikasi, contoh AISnet" maxlength="100" required><button class="primary" type="submit">Buat API key</button></form><div id="newKey" class="new-key" hidden><strong>Salin API key sekarang</strong><p>Nilai ini hanya ditampilkan sekali.</p><code id="keyValue"></code><button id="copyKey" class="secondary">Salin</button></div><div class="table-wrap"><table><thead><tr><th>Aplikasi</th><th>Dibuat</th><th>Status</th><th></th></tr></thead><tbody id="appsBody"></tbody></table></div></section>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </div>
+</body>
+</html>
